@@ -1,0 +1,45 @@
+/* eslint-disable better-tailwindcss/no-unknown-classes -- 비교하려고 일부러 CSS 파일에 이름을 지어 씀 */
+"use client";
+
+import { useEffect, useState } from "react";
+import { Button } from "@/components/button";
+import "./busy.css";
+
+function TimerBox() {
+  const [x, setX] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setX((prev) => (prev + 4) % 400), 16);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <div className="size-16 rounded-xl bg-red-400" style={{ marginLeft: x }} />
+  );
+}
+
+// 3초 동안 다른 일을 못 하게 붙잡아 둠
+function keepBusy() {
+  const end = performance.now() + 3000;
+  while (performance.now() < end);
+}
+
+export default function BusyPage() {
+  return (
+    <main className="space-y-8 p-10">
+      <Button onClick={keepBusy}>3초 동안 바쁘게 하기</Button>
+      <div>
+        <p className="mb-2">1. 타이머</p>
+        <TimerBox />
+      </div>
+      <div>
+        <p className="mb-2">2. CSS로 left 바꾸기</p>
+        <div className="by-left size-16 rounded-xl bg-amber-400" />
+      </div>
+      <div>
+        <p className="mb-2">3. CSS로 transform 바꾸기</p>
+        <div className="by-transform size-16 rounded-xl bg-brand" />
+      </div>
+    </main>
+  );
+}
