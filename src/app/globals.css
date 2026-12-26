@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0052cc;
+  --text-price: 34px;
+
+  /* S05 실습 1: 브랜드 색 */
+  --color-brand-sub: #6554c0;
+  --color-support: #36b37e;
+  --color-highlight: #ff5630;
+
+  /* S05 실습 2: 버튼 */
+  --color-primary: #0f172a;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f1f5f9;
+  --color-secondary-foreground: #0f172a;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e2e8f0;
+  --color-muted: #f1f5f9;
+}
+
+@layer components {
+  .plan-card {
+    @apply w-80 rounded-xl border-2 border-brand bg-white p-8 shadow-md;
+  }
+}
+
+@utility lift {
+  @apply -translate-y-1 shadow-xl ring-4 ring-brand/20;
+}
