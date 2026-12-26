@@ -39,4 +39,31 @@ git checkout FETCH_HEAD -- src public
 
 S06은 S05를 끝내지 못했을 때만 가져옵니다.
 
-노트는 프로젝트로 복사하지 말고 GitHub에서 읽어 주세요. Tailwind가 프로젝트 안의 문서도 읽어서, 노트에 적힌 클래스의 CSS까지 만듭니다.
+## 노트를 내 프로젝트에 함께 두기
+
+노트는 수업이 끝난 뒤 그 세션 브랜치의 `notes` 폴더에 올라옵니다. 실습만 하는 세션처럼 노트가 없는 세션도 있습니다. GitHub에서 읽어도 되고, 내 프로젝트로 가져와도 됩니다.
+
+Tailwind는 프로젝트 안의 문서도 읽어서, 노트에 적힌 클래스의 CSS까지 만듭니다. 가져오기 전에 `src/app/globals.css`에 `@source not` 줄을 추가해 `notes` 폴더를 빼 주세요.
+
+```css
+@import "tailwindcss";
+@source not "../../notes"; /* notes 폴더는 읽지 않기 */
+```
+
+경로는 `globals.css`가 있는 곳을 기준으로 적습니다. 그다음 노트를 가져옵니다.
+
+```bash
+# 수업 저장소에서 S02 파일 받아 오기
+git fetch lectures tailwind/s02
+
+# 노트만 내 프로젝트에 넣기
+git checkout FETCH_HEAD -- notes
+```
+
+- 직접 적은 메모도 `notes` 폴더에 두면 함께 빠집니다.
+- S06 시작 코드를 가져오면 `globals.css`가 통째로 바뀝니다. 그때는 이 줄을 다시 넣어 주세요.
+
+Tailwind 공식 문서
+
+- [Which files are scanned](https://tailwindcss.com/docs/detecting-classes-in-source-files#which-files-are-scanned): Tailwind가 어떤 파일을 읽는지
+- [Ignoring specific paths](https://tailwindcss.com/docs/detecting-classes-in-source-files#ignoring-specific-paths): `@source not`으로 폴더를 빼는 방법
