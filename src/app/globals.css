@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --color-brand: blue;
   --color-primary: black;
   --color-font-base: #999999;
 }
