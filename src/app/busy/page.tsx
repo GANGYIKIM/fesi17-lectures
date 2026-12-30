@@ -1,7 +1,6 @@
-/* eslint-disable better-tailwindcss/no-unknown-classes -- 비교하려고 일부러 CSS 파일에 이름을 지어 씀 */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/button";
 import "./busy.css";
 
@@ -16,6 +15,14 @@ function TimerBox() {
   return (
     <div className="size-16 rounded-xl bg-red-400" style={{ marginLeft: x }} />
   );
+}
+
+function RafBox() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // 여기에 requestAnimationFrame으로 움직이는 코드 작성
+
+  return <div ref={ref} className="size-16 rounded-xl bg-green-500" />;
 }
 
 // 3초 동안 다른 일을 못 하게 붙잡아 둠
@@ -39,6 +46,10 @@ export default function BusyPage() {
       <div>
         <p className="mb-2">3. CSS로 transform 바꾸기</p>
         <div className="by-transform size-16 rounded-xl bg-brand" />
+      </div>
+      <div>
+        <p className="mb-2">4. requestAnimationFrame으로 transform 바꾸기</p>
+        <RafBox />
       </div>
     </main>
   );
