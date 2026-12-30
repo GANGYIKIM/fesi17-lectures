@@ -32,6 +32,7 @@ const Button = ({
         "rounded-md",
         buttonSizes[size],
         buttonVariants[variant],
+        size == "md" && variant == "destructive" ? "shadow-lg" : "",
         disabled && "cursor-not-allowed opacity-40",
         className,
       )}
