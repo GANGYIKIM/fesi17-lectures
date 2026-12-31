@@ -1,18 +1,25 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Button } from "@/components/button";
+import Button from "@/components/button";
 
 const numbers = Array.from({ length: 1000 }, (_, index) => index + 1);
 
-// 하나 재고 하나 바꾸기를 되풀이
+// 하나 width 재고 하나 width 바꾸기를 되풀이
+// https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing?hl=ko
 function mixed(items: HTMLElement[]) {
-  // 여기에 작성
+  items.forEach((item) => {
+    const width = item.offsetWidth;
+    item.style.width = `${width - 10}px`;
+  });
 }
 
 // 모두 잰 다음에 모두 바꾸기
 function separated(items: HTMLElement[]) {
-  // 여기에 작성
+  const widths = items.map((item) => item.offsetWidth);
+  items.forEach((item, idx) => {
+    item.style.width = `${widths[idx] - 10}px`;
+  });
 }
 
 export default function ReflowPage() {
@@ -34,8 +41,8 @@ export default function ReflowPage() {
   return (
     <main className="space-y-6 p-10">
       <div className="flex gap-3">
-        <Button onClick={() => measure(mixed)}>섞어서 하기</Button>
-        <Button onClick={() => measure(separated)}>나눠서 하기</Button>
+        <Button onClick={() => measure(mixed)}>mixed</Button>
+        <Button onClick={() => measure(separated)}>separated</Button>
       </div>
       <p className="text-2xl font-bold">
         {time.toFixed(1)}밀리초, 화면 {(time / 16.7).toFixed(1)}장을 그릴 시간
