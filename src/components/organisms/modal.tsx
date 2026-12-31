@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext } from "react";
+import { createContext, useContext, useLayoutEffect, useRef } from "react";
 import Button from "../button";
 
 type ModalProps = {
@@ -36,13 +36,31 @@ export function ModalCloseButton({ children }: { children: React.ReactNode }) {
 }
 
 export function Modal({ open, onClose, children }: ModalProps) {
-  if (!open) return null;
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const dialogEl = ref.current;
+    // dialog 태그를 여는 브라우저 함수. open state로 열게되면 배경이나 포커스 처리가 되지 않습니다.
+    dialogEl?.showModal();
+    return () => dialogEl?.close();
+  }, [open]);
 
   return (
     <ModalContext value={onClose}>
-      <div className="fixed inset-0 flex items-center justify-center bg-black/50">
-        <div className="w-96 rounded-xl bg-white p-6">{children}</div>
-      </div>
+      <dialog
+        ref={ref}
+        // Esc 입력 시 cancel 이벤트가 발생함
+        // 브라우저가 dialog를 직접 닫는 기본 동작을 막고,
+        // onClose로 상태를 바꿔서 닫음
+        onCancel={(e) => {
+          e.preventDefault();
+          onClose();
+        }}
+        className="m-auto w-96 rounded-xl bg-white p-6 backdrop:bg-black/50"
+      >
+        {children}
+      </dialog>
     </ModalContext>
   );
 }
