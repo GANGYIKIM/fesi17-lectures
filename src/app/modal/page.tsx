@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   Modal,
+  ModalCloseButton,
   ModalContent,
   ModalFooter,
   ModalTitle,
@@ -24,9 +25,7 @@ export default function ModalPage() {
           </label>
         </ModalContent>
         <ModalFooter>
-          <Button variant="outline" onClick={() => setOpen(false)}>
-            취소
-          </Button>
+          <ModalCloseButton>취소</ModalCloseButton>
           <Button onClick={() => setOpen(false)}>저장</Button>
         </ModalFooter>
       </Modal>
