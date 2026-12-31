@@ -17,18 +17,25 @@ function TimerBox() {
   );
 }
 
+// 브라우저가 화면을 새로 그리기 직전마다 move를 불러 상자를 옮김
 function RafBox() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let id = requestAnimationFrame(move);
 
+    // raf는 콜백에 인자로 timestamp를 넘김
+    // 즉 now는 브라우저가 넘겨주는 페이지가 열린 뒤 흐른 시간(ms)
+    // https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame#timestamp
     function move(now: number) {
+      // 1ms에 0.25px씩 이동하고, 400px에 닿으면 0으로 돌아감 (나머지 연산 때문에)
       const x = (now * 0.25) % 400;
       if (ref.current) ref.current.style.transform = `translateX(${x}px)`;
+      // 한 번 예약하면 한 번만 실행되므로, 다음 프레임을 다시 예약함
       id = requestAnimationFrame(move);
     }
 
+    // unmount되면 예약해 둔 프레임을 취소함
     return () => cancelAnimationFrame(id);
   }, []);
 
