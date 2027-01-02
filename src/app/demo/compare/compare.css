@@ -1,0 +1,22 @@
+/* ViewTransition의 움직임. 브라우저가 찍어 둔 이미지를 움직임 */
+::view-transition-new(.slide) {
+  animation: slide-in 1.5s ease-out both;
+}
+
+::view-transition-old(.slide) {
+  animation: slide-out 1.5s ease-out both;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(160px);
+  }
+}
+
+@keyframes slide-out {
+  to {
+    opacity: 0;
+    transform: translateX(160px);
+  }
+}
